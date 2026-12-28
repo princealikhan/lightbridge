@@ -6,7 +6,7 @@ Thanks for helping. The project is small on purpose, and the aim is to keep it t
 
 1. **Reports from a real bulb.** Open a "Bulb report" issue: which bulb, whether it was found, whether it asked for a key, and whether each signal showed the right colour. Working reports help as much as broken ones.
 2. **Support for another agent** (Codex, Gemini CLI and others). See [Adding an agent](#adding-an-agent).
-3. **Windows.** The tests pass on Windows and a release builds an installer, but nobody has run it with a real bulb. Sounds and start at login are Mac-only so far.
+3. **Windows.** The tests are run on Windows and a release builds an installer, but nobody has run it with a real bulb. Sounds and start at login are Mac-only so far.
 4. **Bug fixes**, with a test that fails before the fix.
 
 Open an issue before starting anything larger, so nobody builds something that won't be merged.
@@ -136,5 +136,7 @@ The builds are not signed. Signing needs a paid Apple developer account and a Wi
 - Update `README.md` when behaviour or settings change.
 
 ## Reporting a bug
+
+Use the **Bug** form when you open an issue; for a bulb that behaves oddly, the **Bulb report** form. Security problems go through [SECURITY.md](SECURITY.md), not a public issue. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 Include your operating system, the bulb model, the output of `curl http://127.0.0.1:8765/status`, and what the bulb did against what you expected.
