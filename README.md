@@ -129,11 +129,15 @@ The first time, before Claude Code is connected, the page opens in Settings. Aft
 - The first time it looks for the bulb, macOS asks whether LightBridge may find devices on your local network. Choose **Allow**, or it cannot reach the bulb. You can change this later under System Settings, Privacy & Security, Local Network.
 - If another copy of LightBridge is already running, the window shows that one.
 
-**Downloading it.** Once there is a release, the Releases page of this repository has a `.dmg` for Mac and a `-setup.exe` for Windows. The Windows build is new and untested: reports are welcome.
+**Downloading it.** The [Releases page](https://github.com/princealikhan/lightbridge/releases/latest) has a `.dmg` for Mac (Intel and Apple chips) and a `-setup.exe` for Windows. The Windows build is new and untested: reports are welcome.
 
 **Opening a downloaded copy.** The builds are not signed, so the system objects the first time.
 
-- **Mac:** open the app once, then go to System Settings, Privacy & Security, and choose **Open Anyway**.
+- **Mac:** the first time you open it, macOS says "LightBridge" Not Opened, because Apple could not verify it.
+  1. Choose **Done**. Do not choose Move to Trash, even though it is the highlighted button.
+  2. Open System Settings, Privacy & Security, and scroll down to Security.
+  3. Next to "LightBridge was blocked to protect your Mac", choose **Open Anyway** and confirm with your password or Touch ID.
+  4. Open LightBridge again and choose **Open**. It asks only this once.
 - **Windows:** on the blue "Windows protected your PC" box, choose **More info**, then **Run anyway**.
 
 To build the app and its disk image you need Rust (from [rustup.rs](https://rustup.rs)) and Node:

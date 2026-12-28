@@ -70,7 +70,7 @@ The app lands in `desktop/target/universal-apple-darwin/release/bundle/macos/`. 
 
 - The first time, macOS asks whether LightBridge may find devices on your local network. Choose **Allow**, or it cannot reach the bulb.
 - Closing the window only hides it. The lamp keeps working until you choose **Quit** from the menu-bar icon.
-- On a Mac that did not build it, macOS blocks the app the first time. Open it once, then go to System Settings → Privacy & Security and choose **Open Anyway**.
+- On a Mac that did not build it, macOS blocks the app the first time with "LightBridge" Not Opened. Choose **Done** (not Move to Trash), open System Settings → Privacy & Security, scroll down to Security and choose **Open Anyway**. Then open LightBridge again and choose **Open**. It asks only once.
 
 **Without the app.** Run `cd daemon && cargo build --release`, then double-click **Start LightBridge** in the project folder. The same screens open in your browser at <http://127.0.0.1:8765/>. Keep the folder outside Documents, Desktop and Downloads.
 
