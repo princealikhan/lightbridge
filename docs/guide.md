@@ -56,7 +56,9 @@ Inside LightBridge, **Settings → What to buy** lists the two things to buy, wh
 
 ## 3. Install and open LightBridge
 
-There is no ready-made download yet, so you build it once. You need [Rust](https://rustup.rs) and Node.
+Download LightBridge from the [latest release](https://github.com/princealikhan/lightbridge/releases/latest): the `.dmg` for a Mac, the `-setup.exe` for Windows. On a Mac, open the `.dmg`, drag **LightBridge** into your Applications folder and open it. The three notes below the build commands apply to the downloaded app too.
+
+**Building it yourself instead.** You need [Rust](https://rustup.rs) and Node.
 
 **The Mac app (recommended).** A window and a menu-bar icon, with nothing else to keep running.
 

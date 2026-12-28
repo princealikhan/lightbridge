@@ -15,6 +15,8 @@ You start Claude Code on a task and go and do something else. LightBridge turns 
 
 It runs entirely on your own computer and home Wi-Fi. No account, no cloud service, no subscription, and no other software to keep running.
 
+**[See the lamp work on the website](https://princealikhan.github.io/lightbridge/)**, or **[download LightBridge](https://github.com/princealikhan/lightbridge/releases/latest)** for Mac or Windows.
+
 **New here? Read [the guide](docs/guide.md):** every step from an empty desk to a working lamp, with pictures.
 
 > **Status: early.** Everything is covered by tests that run against a simulated bulb, and the page has been checked in a browser. It has been run against one real bulb (Philips WiZ E27 colour, firmware 1.34.0, which needs the signing key). Other models and firmware are untested, and starting at login has not been confirmed on a real restart. Reports from real hardware are the most useful contribution right now. See [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -45,7 +47,7 @@ It runs entirely on your own computer and home Wi-Fi. No account, no cloud servi
 | **Philips WiZ colour smart bulb** | The box must say **WiZ**, **Wi-Fi** and **colour** (or multicolour). In India and Europe the screw base is E27. In the US it is sold as A19 with an E26 base. |
 | **A lamp with a matching screw socket** | E27 (E26 in the US) is the wide screw-in kind. Many Indian holders are B22 (push and twist, two pins). If yours is, add a B22-to-E27 adapter. |
 | Home Wi-Fi with a 2.4 GHz band | Nearly every router has one. |
-| A Mac | Developed and tested on macOS. Until ready-made downloads exist you build it once with Rust (see below). Windows is new: the tests pass there and a release builds an installer, but nobody has run it with a real bulb yet. Sounds and start at login are Mac-only for now. |
+| A Mac | Developed and tested on macOS. Download the app, or build it yourself with Rust (see below). Windows is new: the tests pass there and a release builds an installer, but nobody has run it with a real bulb yet. Sounds and start at login are Mac-only for now. |
 | A phone | Only for the one-time bulb setup in the **WiZ Connected** app ([iPhone](https://apps.apple.com/app/id1587655962), [Android](https://play.google.com/store/apps/details?id=com.wizconnected.wiz2)). |
 | Claude Code | The agent that reports to the bulb. Others can be added, see [below](#using-it-with-other-agents). |
 
@@ -54,6 +56,12 @@ Do **not** buy Philips **Hue** (it needs a separate hub and speaks a different p
 You can install LightBridge and try everything on screen before the bulb arrives.
 
 ## Set it up
+
+1. Download LightBridge from the [latest release](https://github.com/princealikhan/lightbridge/releases/latest): the `.dmg` for a Mac, the `-setup.exe` for Windows.
+2. Open it. The app is not signed yet, so your computer asks once; [Desktop app](#desktop-app) shows the clicks.
+3. It opens on **Settings**. Work down the three sections under **Set up** on the left.
+
+### Building it yourself instead
 
 1. Download this project and put its folder somewhere permanent. Avoid Documents, Desktop and Downloads, because macOS stops background programs from reading those.
 2. Build it once: install Rust from [rustup.rs](https://rustup.rs), then run `cd daemon && cargo build --release` in a terminal.
@@ -389,6 +397,7 @@ Out of scope on purpose: more than one bulb, LED strips, other smart-home device
 ## Credits and licence
 
 - Interface components from [Affect UI](https://www.affectui.com/components) (MIT).
+- The website (`docs/index.html`) is set in [Outfit](https://github.com/Outfitio/Outfit-Fonts), under the SIL Open Font License; its licence is beside the font files in `docs/site/fonts/`.
 - The Claude mark on session cards and beside "Claude Code" in Settings (`assets/llms/`) is a trademark of Anthropic, shown only to say which agent a session belongs to. It is not covered by this project's licence.
 - The sounds Nudge, Done and Fah were made for this project.
 - Icons drawn for this project. The lamp character, app icon and banner come from the LightBridge brand library, drawn with VectorCraft.

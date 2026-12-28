@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LightBridge: a lamp that tells you when Claude needs you</title>
+<meta name="description" content="One colour bulb in your room that shows what Claude Code is doing: working, waiting for you, or finished. Free, open source, and it runs on your own computer.">
+<meta property="og:title" content="LightBridge: a lamp that tells you when Claude needs you">
+<meta property="og:description" content="One colour bulb in your room that shows what Claude Code is doing. Free, open source, runs on your own computer.">
+<meta property="og:image" content="https://princealikhan.github.io/lightbridge/site/banner.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1D2130">
+<link rel="preload" href="site/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="site/mark.svg" type="image/svg+xml">
+<style>
+  /* An evening room. The only colour on the page is the lamp's, and it changes with what the lamp is saying. */
+  :root {
+    --room: #141722; --wall: #1D2130; --ink: #EFECE6; --soft: #A6ABBD; --line: #2E3447;
+    --glow: #00D2FF;
+    /* The face nearest the drawn wordmark; hosted here, so the page asks nobody else for anything. */
+    --font: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --out: cubic-bezier(.16, 1, .3, 1);
+  }
+  @font-face { font-family: "Outfit"; font-weight: 100 900; font-display: swap; src: url("site/fonts/outfit-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Outfit"; font-weight: 100 900; font-display: swap; src: url("site/fonts/outfit-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  ::selection { background: color-mix(in srgb, var(--glow) 45%, var(--room)); color: #fff; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--room); color: var(--ink); font: 1.0625rem/1.6 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; text-wrap: balance; }
+  p { margin: 0; text-wrap: pretty; }
+  .wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+
+  /* ---- top ---- */
+  header { position: absolute; inset: 0 0 auto 0; z-index: 2; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; padding-block: 1.1rem; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; font-size: 1.125rem; text-decoration: none; }
+  .brand img { width: 1.9rem; height: 1.9rem; border-radius: 8px; }
+  nav { display: flex; align-items: center; gap: .4rem; font-size: .9375rem; }
+  nav a { padding: .6rem .75rem; border-radius: 999px; color: var(--soft); text-decoration: none; transition: color .2s var(--out); }
+  nav a:hover { color: var(--ink); }
+  nav a.get-it { margin-left: .5rem; padding-inline: 1rem; border: 1px solid var(--line); color: var(--ink); }
+  nav a.get-it:hover { border-color: var(--soft); }
+
+  /* ---- the lamp ---- */
+  .hero { position: relative; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, var(--wall), var(--room) 70%); text-align: center; padding-bottom: 4.5rem; }
+  .art { position: relative; width: min(23rem, 80vw); aspect-ratio: 1; margin-inline: auto; }
+  .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left; }
+  .art img.lit { object-position: right; filter: url(#tint); opacity: 0; transition: opacity .6s var(--out); }
+  .halo { position: absolute; left: 50%; top: 73%; width: 185%; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; opacity: 0; transition: opacity .6s var(--out);
+    background: radial-gradient(closest-side, var(--glow), color-mix(in srgb, var(--glow) 32%, transparent) 26%, color-mix(in srgb, var(--glow) 9%, transparent) 58%, transparent); }
+  .tint { position: absolute; width: 0; height: 0; }
+  .art.on img.lit { opacity: 1; }
+  .on .halo { opacity: .45; }
+  /* The real bulb breathes between full and 30% every four seconds while Claude works. */
+  .art.breathing img.lit { animation: breathe 4s ease-in-out infinite; }
+  .breathing .halo { animation: breathe-halo 4s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .3; } }
+  @keyframes breathe-halo { 50% { opacity: .14; } }
+
+  .says { position: relative; margin-top: -1.25rem; }
+  .line { min-height: 1.6em; font-size: 1rem; color: color-mix(in srgb, var(--glow) 55%, var(--ink)); transition: color .6s var(--out); }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .switch { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .3rem; margin-top: .9rem; padding: .3rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--room) 70%, transparent); }
+  .switch button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: 0 1rem; border: 0; border-radius: 999px; background: none; color: var(--soft); font: 500 .875rem/1 var(--font); cursor: pointer; }
+  .switch button::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--c); }
+  .switch button { transition: color .2s var(--out), background-color .2s var(--out); }
+  .switch button:hover { color: var(--ink); }
+  .switch button:active { scale: .97; }
+  .switch button[aria-pressed="true"] { background: var(--line); color: var(--ink); }
+
+  h1 { font-size: clamp(2.3rem, 5.6vw, 4rem); max-width: 20ch; margin: 2rem auto 0; }
+  .lede { max-width: 34rem; margin: 1rem auto 0; color: var(--soft); font-size: 1.1875rem; }
+  .get { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .9rem 1.4rem; margin-top: 1.75rem; }
+  .button { display: inline-flex; align-items: center; padding: .85rem 1.5rem; border-radius: 999px; background: var(--ink); color: var(--room); font: 600 1.0625rem/1 var(--font); text-decoration: none; transition: scale .25s var(--out); }
+  .button:hover { background: #fff; scale: 1.03; }
+  .button:active { scale: .98; }
+  .small { font-size: .875rem; color: var(--soft); }
+
+  /* ---- the rest ---- */
+  section { padding-block: 5rem; }
+  h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); max-width: 22ch; }
+  .intro { max-width: 38rem; margin-top: .9rem; color: var(--soft); }
+  .problem p { color: var(--soft); max-width: 34rem; }
+  .problem p + p { margin-top: 1rem; }
+  .problem p:last-child { color: var(--ink); }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 3rem 4rem; }
+
+  /* A legend, read like the key of a map: the light, then what it means. */
+  .legend { margin: 2.5rem 0 0; }
+  .legend div { display: grid; grid-template-columns: 1.1rem minmax(11rem, 17rem) 1fr; gap: .4rem 1.5rem; align-items: baseline; padding-block: 1.3rem; border-top: 1px solid var(--line); }
+  .legend div:last-child { border-bottom: 1px solid var(--line); }
+  .legend i { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--c); align-self: center; }
+  .legend dt { font-size: 1.375rem; font-weight: 600; letter-spacing: -.015em; }
+  .legend dd { margin: 0; color: var(--soft); }
+  .legend dd b { font-weight: 500; color: var(--ink); }
+  @media (max-width: 44rem) { .legend div { grid-template-columns: 1.1rem 1fr; } .legend dd { grid-column: 2; } }
+
+  .plain { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: .85rem; }
+  .plain li { padding-left: 1.4rem; position: relative; }
+  .plain li::before { content: ""; position: absolute; left: 0; top: .68em; width: .5rem; height: .5rem; border-radius: 50%; background: var(--line); }
+  .plain strong { font-weight: 600; }
+  .plain span, .steps span { color: var(--soft); }
+  .steps { margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 1.1rem; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; gap: .9rem; }
+  .steps li > div { padding-top: .15rem; }
+  .steps li::before { content: counter(step); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--line); font: 600 .875rem/1 var(--font); font-variant-numeric: tabular-nums; color: var(--soft); }
+  .steps strong { display: block; font-weight: 600; }
+
+  figure { margin: 2.5rem 0 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+  figcaption { margin-top: .8rem; font-size: .875rem; color: var(--soft); }
+
+  .open { text-align: center; }
+  .open h2, .open .intro { margin-inline: auto; }
+  .ways { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 2rem; }
+  .ways a { padding: .7rem 1.2rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-size: .9375rem; }
+  .ways a { transition: border-color .2s var(--out); }
+  .ways a:hover { border-color: var(--soft); }
+
+  footer { border-top: 1px solid var(--line); padding-block: 2.5rem 3.5rem; font-size: .8125rem; color: var(--soft); }
+  footer p + p { margin-top: .6rem; }
+
+  @media (max-width: 34rem) { .switch { display: grid; grid-template-columns: 1fr 1fr; border-radius: 1.5rem; } .switch button { justify-content: center; min-height: 2.75rem; }
+    nav a.far, nav a.get-it { display: none; } .hero { padding-bottom: 3.5rem; } section { padding-block: 3.25rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .art.breathing img.lit, .breathing .halo { animation: none; }
+    .art img.lit, .halo, .line, .button, .switch button, nav a, .ways a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="site/mark.svg" alt="">LightBridge</a>
+    <nav aria-label="Site">
+      <a class="far" href="#setup">Set it up</a>
+      <a class="far" href="https://github.com/princealikhan/lightbridge/blob/main/docs/guide.md">Guide</a>
+      <a href="https://github.com/princealikhan/lightbridge">GitHub</a>
+      <a class="get-it" href="https://github.com/princealikhan/lightbridge/releases/latest">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <div class="art on" id="art" role="img" aria-label="The lamp, showing: working">
+      <div class="halo"></div>
+      <img class="unlit" src="site/lamp-working-still.webp" alt="" width="512" height="512">
+      <svg class="tint" aria-hidden="true">
+        <filter id="tint" color-interpolation-filters="sRGB">
+          <feFlood id="flood" flood-color="#00D2FF"/>
+          <feComposite in2="SourceGraphic" operator="in" result="colour"/>
+          <feComponentTransfer in="SourceGraphic" result="core"><feFuncA type="gamma" exponent="8" amplitude=".4"/></feComponentTransfer>
+          <feMerge><feMergeNode in="colour"/><feMergeNode in="core"/></feMerge>
+        </filter>
+      </svg>
+      <img class="lit" src="site/lamp-working-still.webp" alt="" width="512" height="512">
+    </div>
+
+    <div class="says">
+      <p class="line" id="line" aria-live="polite"><span class="vh">Working.</span> Claude is editing your files</p>
+      <div class="switch" role="group" aria-label="Show the lamp in each state">
+        <button type="button" data-state="working" style="--c:#00D2FF" aria-pressed="true">Working</button>
+        <button type="button" data-state="needs-you" style="--c:#FF3C00" aria-pressed="false">Needs you</button>
+        <button type="button" data-state="finished" style="--c:#00FF00" aria-pressed="false">Finished</button>
+        <button type="button" data-state="off" style="--c:#59607A" aria-pressed="false">Off</button>
+      </div>
+    </div>
+
+    <h1>A lamp that tells you when Claude needs you</h1>
+    <p class="lede">Start Claude Code on a task and walk away. One colour bulb in your room shows whether it is working, waiting for you, or done.</p>
+    <div class="get">
+      <a class="button" href="https://github.com/princealikhan/lightbridge/releases/latest">Download LightBridge</a>
+      <span class="small">Free and open source, for Mac and Windows</span>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap two">
+    <h2>Claude stops to ask, and you are not looking</h2>
+    <div class="problem">
+      <p>You give Claude a long task and go do something else. Twenty minutes later you come back. Claude stopped after one minute, waiting for you to allow a command.</p>
+      <p>So you stay, and look at the terminal every two minutes. Now you get nothing else done, and it is annoying.</p>
+      <p>You should not have to watch a program work. With LightBridge, one bulb in the room shows you, and you know at a glance.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Three colours, and you never check the terminal</h2>
+    <p class="intro">The lamp sits at the edge of your vision, so you notice a change without looking at it. When nothing is running, the bulb goes back to how you left it.</p>
+    <dl class="legend">
+      <div><i style="--c:#00D2FF"></i><dt>Claude is working</dt><dd><b>Cyan, breathing slowly.</b> Leave it alone. Make tea or work on something else.</dd></div>
+      <div><i style="--c:#FF3C00"></i><dt>Claude needs you</dt><dd><b>Orange-red, steady.</b> It is waiting for your permission and does nothing until you answer. A sound can play too.</dd></div>
+      <div><i style="--c:#00FF00"></i><dt>The work is done</dt><dd><b>Green, for a few seconds.</b> Then the bulb returns to its own colour, or to off, as it was before.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="setup">
+  <div class="wrap two">
+    <div>
+      <h2>What you need</h2>
+      <ul class="plain">
+        <li><strong>A Philips WiZ colour bulb.</strong> <span>The box must say WiZ, Wi-Fi and colour. Philips Hue bulbs and white-only bulbs do not work.</span></li>
+        <li><strong>A lamp it screws into.</strong> <span>The bulb has an E27 fitting in most countries and E26 in the US. A B22 holder needs an adapter.</span></li>
+        <li><strong>A Mac or a Windows PC</strong> <span>on the same home Wi-Fi as the bulb. The Windows build has not been tested on a real PC yet.</span></li>
+        <li><strong>Claude Code.</strong> <span>It is the only coding agent supported today. You can add another.</span></li>
+      </ul>
+      <p class="small" style="margin-top:1.5rem">No bulb yet? Install LightBridge anyway. The lamp on screen works without one, and the app tells you where to buy a bulb in your country.</p>
+    </div>
+    <div>
+      <h2>Set it up</h2>
+      <ol class="steps">
+        <li><div><strong>Download and open LightBridge.</strong> <span>It is not signed yet, so your computer asks once before opening it. <a href="https://github.com/princealikhan/lightbridge#desktop-app">The README shows the clicks.</a></span></div></li>
+        <li><div><strong>Put the bulb on your Wi-Fi.</strong> <span>You do this once, with the WiZ Connected app on your phone.</span></div></li>
+        <li><div><strong>Press Find my bulb.</strong> <span>LightBridge finds it on your network. You type nothing.</span></div></li>
+        <li><div><strong>Press Connect Claude Code.</strong> <span>Then start a session and watch the lamp.</span></div></li>
+      </ol>
+      <p class="small" style="margin-top:1.5rem"><a href="https://github.com/princealikhan/lightbridge/blob/main/docs/guide.md">The guide</a> shows every step with pictures.</p>
+      <div class="get" style="justify-content:flex-start"><a class="button" href="https://github.com/princealikhan/lightbridge/releases/latest">Download LightBridge</a></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Every session on one screen</h2>
+    <p class="intro">Running Claude in several projects at once? The dashboard gives each session a card, joined to the lamp by a line, and lists its sub-agents. It marks the session the bulb is showing. Each project can have its own colour and sound.</p>
+    <figure>
+      <img src="site/dashboard.webp" alt="The LightBridge dashboard with three sessions. The blog session is waiting for permission, so its card and the lamp in the middle are orange-red. The shop and api sessions are thinking. A bar along the bottom counts sessions, sub-agents and tool calls." width="1280" height="760" loading="lazy">
+      <figcaption>Put the dashboard on a spare monitor, or never open it. The bulb works without it.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>It never goes online</h2>
+      <p class="intro">LightBridge is a small program on your own computer. It controls the bulb over your own Wi-Fi.</p>
+    </div>
+    <ul class="plain" style="margin-top:.4rem">
+      <li><strong>No account, no cloud, no subscription.</strong> <span>It makes no internet requests and has no telemetry.</span></li>
+      <li><strong>It keeps three things.</strong> <span>The project folder, the state, and the first line of your latest prompt. It holds them in memory only and never reads your code.</span></li>
+      <li><strong>Only your computer can reach it.</strong> <span>A website you visit cannot.</span></li>
+      <li><strong>You can undo it.</strong> <span>Disconnect removes the lines LightBridge added to Claude Code's settings and nothing else.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="open">
+  <div class="wrap">
+    <h2>Open source, and early</h2>
+    <p class="intro">LightBridge is MIT licensed. So far it has run on one real bulb. The most useful thing you can do is report how it behaves with yours.</p>
+    <div class="ways">
+      <a href="https://github.com/princealikhan/lightbridge/issues/new/choose">Report how your bulb behaves</a>
+      <a href="https://github.com/princealikhan/lightbridge/blob/main/CONTRIBUTING.md#adding-an-agent">Add another coding agent</a>
+      <a href="https://github.com/princealikhan/lightbridge">Star it on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="open">
+  <div class="wrap">
+    <h2>Stop checking the terminal</h2>
+    <p class="intro">Start the task, leave the room, and come back when the lamp turns orange-red or green.</p>
+    <div class="get">
+      <a class="button" href="https://github.com/princealikhan/lightbridge/releases/latest">Download LightBridge</a>
+      <span class="small">Free. No account. One click disconnects it.</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>LightBridge is free software under the <a href="https://github.com/princealikhan/lightbridge/blob/main/LICENSE">MIT licence</a>.</p>
+    <p>LightBridge is an independent project. It is not affiliated with or endorsed by Anthropic, Signify, Philips or WiZ. Claude is a trademark of Anthropic; Philips and WiZ are trademarks of their owners.</p>
+  </div>
+</footer>
+
+<script>
+// One clip per state. Each frame holds the dark lamp on the left and only its light, in white, on the right;
+// the filter above pours the state's colour into that light, the same way the app does.
+const STATES = {
+  "working":   { color: "#00D2FF", name: "Working",   says: "Claude is editing your files", lit: true, breathing: true },
+  "needs-you": { color: "#FF3C00", name: "Needs you", says: "Claude is waiting for your permission", lit: true },
+  "finished":  { color: "#00FF00", name: "Finished",  says: "Claude is done. The bulb goes back in a few seconds", lit: true },
+  "off":       { color: "#59607A", name: "Off",       says: "Nothing is running. Your bulb is as you left it", lit: false },
+};
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const file = (state) => `site/lamp-${state}${still ? "-still" : ""}.webp`;
+const art = document.getElementById("art"), line = document.getElementById("line");
+const pictures = art.querySelectorAll("img"), buttons = document.querySelectorAll(".switch button");
+
+function show(state, says) {
+  const s = STATES[state];
+  // swap the picture only once it has arrived, so the lamp never blinks out
+  const next = new Image();
+  next.onload = () => pictures.forEach((img) => { img.src = next.src; });
+  next.src = file(state);
+  document.documentElement.style.setProperty("--glow", s.color);
+  document.getElementById("flood").setAttribute("flood-color", s.color);
+  art.classList.toggle("on", s.lit);
+  art.classList.toggle("breathing", !!s.breathing && !still);
+  art.setAttribute("aria-label", "The lamp, showing: " + s.name.toLowerCase());
+  line.innerHTML = `<span class="vh">${s.name}.</span> ${says || s.says}`;
+  buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.state === state)));
+}
+
+// A session plays by itself until you take the switch.
+const STORY = [
+  ["working", 7000], ["needs-you", 4500], ["working", 5000, "You said yes. Claude is running the tests"], ["finished", 4000], ["off", 3500],
+];
+let step = 0, timer;
+function play() { const [state, ms, says] = STORY[step % STORY.length]; show(state, says); step++; timer = setTimeout(play, ms); }
+buttons.forEach((b) => b.addEventListener("click", () => { clearTimeout(timer); show(b.dataset.state); }));
+if (still) show("working"); else play();
+</script>
+</body>
+</html>
