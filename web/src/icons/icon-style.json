@@ -1,0 +1,125 @@
+{
+  "name": "outline",
+  "grid": 24,
+  "live": 20,
+  "paint": "stroke",
+  "prefix": "ic",
+  "stroke": {
+    "width": 1.75,
+    "linecap": "round",
+    "linejoin": "round"
+  },
+  "radius": {
+    "outer": 2,
+    "inner": 1
+  },
+  "tones": {
+    "line": {
+      "fallbackOpacity": 1
+    }
+  },
+  "palette": {
+    "light": {
+      "default": {
+        "line": {
+          "hex": "#737373",
+          "token": "--soft"
+        }
+      },
+      "hover": {
+        "line": {
+          "hex": "#171717",
+          "token": "--ink"
+        }
+      },
+      "active": {
+        "line": {
+          "hex": "#171717",
+          "token": "--ink"
+        }
+      },
+      "disabled": {
+        "line": "#A3A3A3"
+      }
+    },
+    "dark": {
+      "default": {
+        "line": {
+          "hex": "#A3A3A3",
+          "token": "--soft"
+        }
+      },
+      "hover": {
+        "line": {
+          "hex": "#FAFAFA",
+          "token": "--ink"
+        }
+      },
+      "active": {
+        "line": {
+          "hex": "#FAFAFA",
+          "token": "--ink"
+        }
+      },
+      "disabled": {
+        "line": "#525252"
+      }
+    }
+  },
+  "sizes": [
+    16,
+    20,
+    24
+  ],
+  "darkMode": "class",
+  "darkSelector": [
+    "[data-theme=\"dark\"]",
+    ".dark"
+  ],
+  "context": {
+    "font": "Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "radius": 12,
+    "brand": "#171717",
+    "onBrand": "#FAFAFA",
+    "surface": "#FFFFFF",
+    "sidebar": "#FAFAFA",
+    "text": "#171717",
+    "border": "#E5E5E5",
+    "surfaceDark": "#19191C",
+    "sidebarDark": "#111113",
+    "textDark": "#FAFAFA",
+    "borderDark": "#2A2A2E"
+  },
+  "rationale": [
+    {
+      "decision": "outline, one tone",
+      "because": "the Affect UI components already draw their own small icons as lines in currentColor (7 line, 8 using currentColor)",
+      "source": "web/src/components/ui/*.tsx"
+    },
+    {
+      "decision": "24 grid, 20 live area",
+      "because": "8 of the 10 inline SVGs use viewBox 0 0 24 24",
+      "source": "web/src/components/ui/*.tsx"
+    },
+    {
+      "decision": "stroke 1.75, round caps and joins",
+      "because": "the existing overrides are 1.8 (x4), 1.6 (x3) and 2 (x1); 1.75 sits between them",
+      "source": "web/src/components/ui/*.tsx"
+    },
+    {
+      "decision": "outer radius 2, inner 1",
+      "because": "components use a 12 px radius on 40 px controls, soft but not pill-shaped",
+      "source": "web/src/components/ui/button.tsx"
+    },
+    {
+      "decision": "no brand colour: muted by default, ink when hovered or selected",
+      "because": "the page is neutral on purpose so the lamp is the only colour",
+      "source": "web/src/styles.css:4"
+    },
+    {
+      "decision": "dark through [data-theme=dark]",
+      "because": "the page sets that attribute and the components follow it",
+      "source": "web/src/main.jsx:6"
+    }
+  ]
+}

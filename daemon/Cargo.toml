@@ -1,0 +1,15 @@
+[package]
+name = "lightbridge"
+version = "0.1.0"
+edition = "2021"
+description = "LightBridge: shows on one WiZ bulb what AI coding agents are doing."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+# preserve_order: the bulb checks a signature over the params exactly as sent, so their order must not change
+serde_json = { version = "1", features = ["preserve_order"] }
+hmac = "0.12"
+sha2 = "0.10"
+base64 = "0.22"
+tiny_http = "0.12"
+ctrlc = { version = "3", features = ["termination"] }

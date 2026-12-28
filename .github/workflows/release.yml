@@ -1,0 +1,47 @@
+# Push a tag such as v0.2.0 and this builds the Mac disk image and the Windows installer,
+# then attaches them to a draft release for you to check and publish.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            args: --target universal-apple-darwin # one app for Intel and Apple-chip Macs
+          - os: windows-latest
+            args: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag must match the version in desktop/tauri.conf.json
+        shell: bash
+        run: |
+          version=$(node -p "require('./desktop/tauri.conf.json').version")
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME, but tauri.conf.json says $version"; exit 1; }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - name: Build the page that the app packs
+        run: npm ci && npm run build
+        working-directory: web
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: desktop
+          tauriScript: npx --yes @tauri-apps/cli@2
+          args: ${{ matrix.args }}
+          tagName: ${{ github.ref_name }}
+          releaseName: LightBridge ${{ github.ref_name }}
+          releaseBody: "Download the .dmg for a Mac or the -setup.exe for Windows. The builds are not signed, so the first launch needs one extra step: see the README."
+          releaseDraft: true

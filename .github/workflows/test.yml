@@ -1,0 +1,35 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  program:
+    # The two systems LightBridge is meant for. The tests use a simulated bulb: no network needed.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test
+        working-directory: daemon
+      # One layout for everyone's code, and the linter's warnings count as failures.
+      - run: cargo fmt --check && cargo clippy --all-targets -- -D warnings
+        working-directory: daemon
+      - run: cargo fmt --check
+        working-directory: desktop
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci && npm run build
+        working-directory: web

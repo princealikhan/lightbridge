@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="824" height="824" viewBox="0 0 824 824">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="412" y1="0" x2="412" y2="824" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#343a55"/>
+      <stop offset="1" stop-color="#12151f"/>
+    </linearGradient>
+    <clipPath id="clip-path-1">
+      <path d="M540.59 0 C622.19 0 663 0 706.92 13.89 C754.88 31.34 792.66 69.12 810.11 117.08 C824 161 824 201.81 824 283.41 L824 540.59 C824 622.19 824 663 810.11 706.92 C792.66 754.88 754.88 792.66 706.92 810.11 C663 824 622.19 824 540.59 824 L283.41 824 C201.81 824 161 824 117.08 810.11 C69.12 792.66 31.34 754.88 13.89 706.92 C0 663 0 622.19 0 540.59 L0 283.41 C0 201.81 0 161 13.89 117.08 C31.34 69.12 69.12 31.34 117.08 13.89 C161 0 201.81 0 283.41 0 Z"/>
+    </clipPath>
+    <radialGradient id="radial-gradient-1" cx="412" cy="550.8" r="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0.3" stop-color="#28dc5a" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#28dc5a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-2" x1="412" y1="0" x2="412" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6e9f2"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="412" y1="0" x2="412" y2="824" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8a92b0"/>
+      <stop offset="1" stop-color="#28dc5a" stop-opacity="0.7"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient-2" cx="382" cy="500.8" r="265.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#28dc5a"/>
+      <stop offset="0.55" stop-color="#28dc5a"/>
+      <stop offset="1" stop-color="#04733a"/>
+    </radialGradient>
+  </defs>
+  <title>Untitled-1</title>
+  <g id="Tile">
+    <path id="Tile-2" data-name="Tile" d="M540.59 0 C622.19 0 663 0 706.92 13.89 C754.88 31.34 792.66 69.12 810.11 117.08 C824 161 824 201.81 824 283.41 L824 540.59 C824 622.19 824 663 810.11 706.92 C792.66 754.88 754.88 792.66 706.92 810.11 C663 824 622.19 824 540.59 824 L283.41 824 C201.81 824 161 824 117.08 810.11 C69.12 792.66 31.34 754.88 13.89 706.92 C0 663 0 622.19 0 540.59 L0 283.41 C0 201.81 0 161 13.89 117.08 C31.34 69.12 69.12 31.34 117.08 13.89 C161 0 201.81 0 283.41 0 Z" fill="url(#linear-gradient-1)"/>
+    <g id="In_the_tile" data-name="In the tile" clip-path="url(#clip-path-1)">
+      <circle id="Light" cx="412" cy="550.8" r="480" fill="url(#radial-gradient-1)"/>
+      <path id="Harness" d="M69.8 491.8 L69.8 421 C69.8 319.987 151.687 238.1 252.7 238.1 L282.2 238.1 C324.56 238.1 358.9 203.76 358.9 161.4 L358.9 -51 L465.1 -51 L465.1 161.4 C465.1 203.76 499.44 238.1 541.8 238.1 L571.3 238.1 C672.313 238.1 754.2 319.987 754.2 421 L754.2 491.8 L648 491.8 L648 421 C648 378.64 613.66 344.3 571.3 344.3 L541.8 344.3 C493.061 344.301 446.338 324.848 412 290.26 C377.662 324.848 330.939 344.301 282.2 344.3 L252.7 344.3 C210.34 344.3 176 378.64 176 421 L176 491.8 Z" fill="url(#linear-gradient-2)"/>
+    </g>
+    <path id="Rim" d="M540.59 0 C622.19 0 663 0 706.92 13.89 C754.88 31.34 792.66 69.12 810.11 117.08 C824 161 824 201.81 824 283.41 L824 540.59 C824 622.19 824 663 810.11 706.92 C792.66 754.88 754.88 792.66 706.92 810.11 C663 824 622.19 824 540.59 824 L283.41 824 C201.81 824 161 824 117.08 810.11 C69.12 792.66 31.34 754.88 13.89 706.92 C0 663 0 622.19 0 540.59 L0 283.41 C0 201.81 0 161 13.89 117.08 C31.34 69.12 69.12 31.34 117.08 13.89 C161 0 201.81 0 283.41 0 Z" fill="none" stroke="url(#linear-gradient-3)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="Agent">
+    <circle id="Glass" cx="412" cy="550.8" r="177" fill="url(#radial-gradient-2)"/>
+    <path id="Left_eye" data-name="Left eye" d="M304.95 524.25 L365.65 524.25 C370.068 524.25 373.65 527.832 373.65 532.25 L373.65 575.25 C373.65 579.668 370.068 583.25 365.65 583.25 L304.95 583.25 C300.532 583.25 296.95 579.668 296.95 575.25 L296.95 532.25 C296.95 527.832 300.532 524.25 304.95 524.25 Z" fill="#05070c"/>
+    <path id="Right_eye" data-name="Right eye" d="M458.35 524.25 L519.05 524.25 C523.468 524.25 527.05 527.832 527.05 532.25 L527.05 575.25 C527.05 579.668 523.468 583.25 519.05 583.25 L458.35 583.25 C453.932 583.25 450.35 579.668 450.35 575.25 L450.35 532.25 C450.35 527.832 453.932 524.25 458.35 524.25 Z" fill="#05070c"/>
+  </g>
+</svg>

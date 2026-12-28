@@ -1,0 +1,218 @@
+/* Page chrome only. Buttons, cards and fields come from components/ui and style themselves;
+   these neutrals match theirs. Colour is kept for the lamp. */
+:root {
+  --bg: #FAFAFA; --surface: #FFFFFF; --ink: #171717; --soft: #737373; --line: #E5E5E5;
+  --room: #1D2130; --room-ink: #EFECE6; --room-soft: #A6ABBD; --fixture: #3B4158;
+  --ok: #0F7A36; --bad: #C4320A;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #111113; --surface: #19191C; --ink: #FAFAFA; --soft: #A3A3A3; --line: #2A2A2E;
+  --room: #08080A; --ok: #28DC5A; --bad: #FF8A6B;
+}
+* { box-sizing: border-box; }
+/* The window never scrolls: each view fills it and scrolls its own panes, so nothing jumps sideways when a scrollbar comes or goes. */
+html, body, #root { height: 100%; }
+body { overflow: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+p, ol { margin: 0 0 .9rem; max-width: 36rem; }
+ol { padding-left: 1.2rem; }
+ol li { margin-bottom: .35rem; }
+a { color: var(--ink); }
+:focus-visible { outline: 2px solid rgba(0, 96, 226, .7); outline-offset: 2px; }
+/* A text or number field shows focus on its rounded box, not as a second square ring around the text inside it. */
+.ui-tf__box input:focus-visible, .ui-nmi__box input:focus-visible { outline: none; }
+.ui-tf__box:has(input:focus-visible), .ui-nmi__box:has(input:focus-visible) { outline: 2px solid rgba(0, 96, 226, .7); outline-offset: 1px; }
+
+/* The name, the bulb's status and the Settings link live in the lamp's own panel, in its colours. */
+.stage-bar { position: absolute; inset: 0 0 auto 0; z-index: 1; display: flex; align-items: center; gap: .65rem; padding: .85rem 1rem; color: var(--room-soft); pointer-events: none; }
+.stage-bar > * { pointer-events: auto; }
+.stage-bar img { border-radius: 7px; flex: none; }
+/* Stacked, so the lamp's cord hangs clear of the words. */
+.brand { display: grid; line-height: 1.25; min-width: 0; margin-inline-end: auto; }
+.brand strong { font-weight: 600; letter-spacing: -.01em; color: var(--room-ink); }
+.brand span { font-size: .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.theme { display: inline-flex; text-decoration: none; align-items: center; gap: .35rem; font: inherit; font-size: .8125rem; color: var(--room-ink); background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: .3rem .7rem; cursor: pointer; }
+.theme:hover { background: rgba(255, 255, 255, .13); }
+.theme:focus-visible { outline-color: var(--room-ink); }
+.bulb { display: inline-flex; align-items: center; gap: .4rem; color: var(--room-soft); font-size: .8125rem; white-space: nowrap; }
+.bulb::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; border: 1.5px solid var(--room-soft); }
+.bulb.on { color: var(--room-ink); }
+.bulb.on::before { background: var(--ok); border-color: var(--ok); }
+.suggest { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .875rem; }
+.suggest p { margin-bottom: .4rem; font-size: inherit; }
+.saved { font-size: .8125rem; }
+main { height: 100%; display: flex; flex-direction: column; }
+.banner { flex: none; margin: .75rem; border: 1px solid var(--bad); color: var(--bad); border-radius: 12px; padding: .75rem 1rem; max-width: none; }
+
+.acts { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.rows:empty { display: none; }
+.grow { flex: 1; min-width: 0; }
+.quiet { color: var(--soft); }
+.chosen { display: inline-flex; align-items: center; gap: .3rem; color: var(--ok); font-size: .875rem; font-weight: 500; }
+.note { margin: .75rem 0 0; }
+/* Good and bad news: a quiet box with a coloured icon; the words stay in normal ink so they are easy to read. */
+.note.box { display: flex; gap: .65rem; align-items: flex-start; max-width: 34rem; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font-size: .875rem; line-height: 1.45; }
+.note.box.ok { --tone: var(--ok); }
+.note.box.bad { --tone: var(--bad); }
+.note.box > svg { color: var(--tone); flex: none; margin-top: .05rem; }
+.note.box strong { display: block; font-weight: 600; }
+.note.box p { margin: .1rem 0 0; font-size: inherit; color: var(--soft); }
+.note.box ul { margin: .4rem 0 0; padding-left: 1.1rem; color: var(--ink); }
+.note.box li + li { margin-top: .2rem; }
+.prose > :last-child { margin-bottom: 0; }
+.path { font-family: ui-monospace, Menlo, monospace; font-size: .8125rem; overflow-wrap: anywhere; }
+details { margin-top: 1.25rem; color: var(--soft); }
+summary { cursor: pointer; margin-bottom: .6rem; }
+.parts { display: grid; gap: .5rem; margin-bottom: .9rem; max-width: 36rem; }
+/* Help from outside the app, so it sits apart in a quiet box below the things to tick. */
+.shops { display: grid; gap: .45rem; margin-top: 1.5rem; padding: .85rem 1rem 1rem; max-width: 36rem; font-size: .8125rem; border-radius: 12px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.shops > div { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.shops > div > .quiet { flex-basis: 100%; }
+.shops > .where { display: block; max-width: 16rem; margin-bottom: .35rem; }
+.shops a { display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem .25rem .3rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; background: var(--bg); }
+.shops a:hover { border-color: var(--soft); }
+.shops .tile { width: 1.25rem; height: 1.25rem; border-radius: 50%; display: grid; place-items: center; font-size: .6875rem; font-weight: 700; }
+.timing { display: grid; gap: 1.1rem; max-width: 26rem; padding: 1rem; }
+.choose { margin-top: 1rem; display: grid; gap: .4rem; font-size: .875rem; font-weight: 500; }
+.rowsounds { flex: 0 0 100%; display: flex; gap: .75rem; margin-bottom: .6rem; }
+.rowsounds > * { flex: 0 1 14rem; }
+
+/* The lamp hangs in a dark room, whatever the page theme: light needs dark to show. */
+.stage { position: relative; overflow: hidden; background: var(--room); border-radius: 16px; height: 25.5rem; display: grid; align-content: end; justify-items: center; grid-template-rows: 1fr auto; }
+.art { position: relative; height: var(--art-h, 17rem); aspect-ratio: 1; }
+/* Each clip is two squares side by side; the two pictures show a half each, one over the other. */
+.art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left; }
+.art img.lit { object-position: right; filter: url(#tint); }
+.lit { opacity: 0; } /* on its own, so the state rules below can raise it */
+.tint { position: absolute; width: 0; height: 0; }
+.halo { position: absolute; left: 50%; top: var(--by, 12.6rem); width: 26rem; height: 26rem; translate: -50% -50%; background: radial-gradient(closest-side, var(--glow), color-mix(in srgb, var(--glow) 32%, transparent) 26%, color-mix(in srgb, var(--glow) 9%, transparent) 58%, transparent); opacity: 0; }
+.steady .lit { opacity: 1; }
+.steady .halo { opacity: .5; }
+.knocking .lit, .knocking .halo { animation: knock 1.2s linear infinite; }
+@keyframes knock { 0%, 12% { opacity: 1; } 13%, 24% { opacity: .1; } 25%, 37% { opacity: 1; } 38%, 100% { opacity: .1; } }
+.caption { position: relative; text-align: center; padding: 0 1rem 1.5rem; color: var(--room-soft); overflow-wrap: anywhere; }
+.caption strong { display: block; font-size: 1.25rem; font-weight: 600; color: var(--room-ink); }
+
+/* An inset group: a rounded box of rows with hairlines between them. */
+.list, .rows, .timing { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.list, .rows { list-style: none; margin: 0 0 1rem; padding: 0; }
+.list li, .rows li { display: flex; gap: .5rem; align-items: center; padding: .55rem .8rem; }
+.list li + li, .rows li + li { border-top: 1px solid var(--line); }
+
+
+/* Dashboard: fills the window. Cards sit either side of the lamp, wired to it. */
+.board { flex: 1; min-height: 0; height: auto; border-radius: 0; }
+.wires { position: absolute; inset: 0; pointer-events: none; }
+.wires g { opacity: .4; }
+.wires g.on-lamp { opacity: 1; }
+.wires path { fill: none; stroke: color-mix(in srgb, var(--c) 55%, #5a6078); stroke-width: 1.5; }
+.wires circle { fill: var(--room); stroke: var(--c); stroke-width: 1.5; }
+.wires .pulse { stroke: var(--c); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: .07 .93; animation: travel 1.8s linear infinite; filter: drop-shadow(0 0 4px var(--c)); }
+.wires .needs_permission.on-lamp path { animation: blink 1.2s steps(2, jump-none) infinite; }
+@keyframes travel { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes blink { from { opacity: 1; } to { opacity: .25; } }
+.nodes { list-style: none; margin: 0; padding: 0; }
+/* A session's card: a tray holding a raised panel (who, state, task) with a quiet line of detail below it. */
+.nodes li { position: absolute; opacity: .7; transition: opacity .2s; }
+.nodes li.on-lamp, .nodes li.open { opacity: 1; }
+.node { display: grid; grid-template-rows: 1fr auto; width: 100%; height: 100%; margin: 0; padding: 4px; border-radius: 16px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); color: var(--room-ink); font: inherit; text-align: start; backdrop-filter: blur(6px); }
+button.node { cursor: pointer; }
+button.node:hover { background: rgba(255, 255, 255, .09); }
+button.node:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.nodes li.on-lamp .node, .nodes li.open .node { border-color: color-mix(in srgb, var(--c) 60%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 14%, transparent), 0 8px 30px rgba(0, 0, 0, .35); }
+.panel { display: grid; gap: .55rem; align-content: center; min-width: 0; padding: .65rem .7rem; border-radius: 12px; background: rgba(24, 26, 36, .94); border: 1px solid rgba(255, 255, 255, .07); }
+.node-head { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.swatch { width: 1.75rem; height: 1.75rem; border-radius: 8px; background: color-mix(in srgb, var(--c) 20%, transparent); display: grid; place-items: center; flex: none; }
+.swatch::after { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+/* An agent's own mark, drawn in the text colour so it follows the theme. */
+.mark { display: inline-block; width: 16px; height: 16px; flex: none; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.swatch.logo::after { width: 1.15rem; height: 1.15rem; border-radius: 0; box-shadow: none; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.who { min-width: 0; display: grid; flex: 1; line-height: 1.25; }
+.who strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who span { font-size: .75rem; color: var(--room-soft); white-space: nowrap; }
+.doing { font-size: .8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nodes .meta { display: flex; justify-content: space-between; gap: .75rem; padding: .45rem .55rem .3rem; font-size: .75rem; color: var(--room-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nodes .meta span:first-child { overflow: hidden; text-overflow: ellipsis; }
+button.node .meta span:first-child::after { content: " \203A"; }
+.nodes li.sub .node { grid-template-rows: 1fr; }
+.nodes li.sub .panel { padding-block: .4rem; }
+@media (prefers-reduced-motion: reduce) { .nodes li { transition: none; } }
+/* The bar along the bottom: what the lamp shows now on the left, then the counts, then what the colours mean. */
+.statusbar { position: absolute; inset: auto 0 0 0; display: flex; align-items: baseline; gap: 1.5rem; padding: .8rem 1.5rem .9rem; border-top: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03); font-size: .8125rem; color: var(--room-soft); white-space: nowrap; }
+.statusbar > div, .legend span { display: flex; align-items: baseline; gap: 1rem; }
+.now { flex: 1; min-width: 0; gap: .5rem !important; }
+.now strong { font-size: 1rem; font-weight: 600; color: var(--room-ink); }
+.now span { overflow: hidden; text-overflow: ellipsis; }
+.tally { font-variant-numeric: tabular-nums; }
+.tally span:first-child { color: var(--room-ink); }
+.tally .warn { color: #FFB020; }
+.legend { padding-inline-start: 1.5rem; border-inline-start: 1px solid rgba(255, 255, 255, .12); }
+.legend span { gap: .4rem; }
+.now::before, .legend span::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--c); translate: 0 -1px; flex: none; }
+.now::before { width: .6rem; height: .6rem; box-shadow: 0 0 8px var(--c); }
+@media (max-width: 62rem) { .legend { display: none; } }
+.hint a { color: var(--room-ink); font-weight: 500; text-underline-offset: 3px; }
+a.bulb { text-decoration: underline; text-underline-offset: 3px; }
+.hint { position: absolute; left: 0; right: 0; top: calc(var(--art-h) + .5rem); margin: 0 auto; max-width: none; text-align: center; font-size: .875rem; color: var(--room-soft); }
+.board .caption { display: none; } /* the bar says it here */
+.board .halo { width: 40rem; height: 40rem; }
+.board .art { position: absolute; top: 0; left: 50%; translate: -50%; }
+
+/* Settings: laid out like a Mac settings window. A full-height sidebar of sections, the open section beside it;
+   each scrolls by itself. */
+.settings { flex: 1; min-height: 0; display: grid; grid-template-columns: clamp(14.5rem, 24vw, 16rem) minmax(0, 1fr); }
+.side, .content { overflow-y: auto; scrollbar-gutter: stable; }
+.side { padding: .75rem .6rem; background: color-mix(in srgb, var(--ink) 4%, var(--bg)); border-inline-end: 1px solid var(--line); font-size: .8125rem; }
+.side .app { display: flex; align-items: center; gap: .5rem; padding: .25rem .5rem .75rem; font-size: .875rem; }
+.side .app img { border-radius: 6px; }
+.side .app strong { font-weight: 600; letter-spacing: -.01em; }
+.side h2 { display: flex; justify-content: space-between; margin: 1rem 0 .2rem; padding: 0 .5rem; font-size: .75rem; font-weight: 500; color: var(--soft); letter-spacing: 0; }
+.side h2 span { font-variant-numeric: tabular-nums; }
+.side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.side a { display: flex; align-items: center; gap: .5rem; min-height: 1.875rem; padding: 0 .5rem; border-radius: 6px; text-decoration: none; }
+.side a svg { flex: none; color: var(--soft); }
+.side a .grow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* a long status must not fold the name onto two lines */
+.side a:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.side a[aria-current] { background: color-mix(in srgb, var(--ink) 10%, transparent); font-weight: 500; }
+.side a:focus-visible { outline-offset: -2px; }
+.state { display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; font-weight: 400; color: var(--soft); white-space: nowrap; }
+.state::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; border: 1.5px solid currentColor; }
+.state.ok { color: var(--ok); }
+.state.ok::before { background: currentColor; }
+.content { font-size: .875rem; }
+.pane { max-width: 44rem; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+.pane > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .75rem; margin-bottom: 1.25rem; }
+.pane > header h1 { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
+.pane > header p { flex-basis: 100%; margin: .25rem 0 0; }
+.pane h3 { margin: 2rem 0 .4rem; font-size: 1rem; font-weight: 600; letter-spacing: -.01em; }
+.pane header p, .pane details { color: var(--soft); } /* what a section is for reads quieter than what to do in it */
+.acts + p { margin-top: .9rem; }
+.pane > header + h3 { margin-top: 0; }
+.stage.mini { height: 17rem; margin-top: 1rem; max-width: 36rem; --art-h: 10.5rem; --by: 7.8rem; }
+.stage.mini .stage-bar { display: none; }
+.stage.mini .halo { width: 18rem; height: 18rem; }
+.stage.mini .caption { padding-bottom: 1rem; font-size: .8125rem; }
+.stage.mini .caption strong { font-size: 1rem; }
+
+/* Nothing running on the dashboard: the lamp dozes in its clip, and the odd z drifts up. */
+.zzz { display: none; }
+.board .zzz { display: block; position: absolute; left: 88%; top: 52%; color: var(--room-ink); font-weight: 600; font-size: calc(var(--art-h) * .06); }
+.zzz i { position: absolute; font-style: normal; opacity: 0; animation: zzz 4.5s ease-out infinite; }
+.zzz i:nth-child(2) { animation-delay: 1.5s; }
+.zzz i:nth-child(3) { animation-delay: 3s; }
+@keyframes zzz { 0% { opacity: 0; translate: 0 0; scale: .6; } 20% { opacity: .8; } 100% { opacity: 0; translate: 130% -200%; scale: 1.4; } }
+@media (prefers-reduced-motion: reduce) {
+  .zzz i { animation: none; opacity: .6; translate: calc(var(--n) * 65%) calc(var(--n) * -100%); scale: calc(.7 + var(--n) * .3); }
+  .zzz i:nth-child(1) { --n: 0; } .zzz i:nth-child(2) { --n: 1; } .zzz i:nth-child(3) { --n: 2; }
+  .knocking .lit, .knocking .halo { animation: none; opacity: .6; }
+  .wires .pulse { animation: none; stroke-dasharray: none; stroke-width: 1.5; }
+  .wires .needs_permission.on-lamp path { animation: none; }
+}
+
+.steps { margin: 0; padding-left: 1.25rem; display: grid; gap: .35rem; }
+.choose details summary { cursor: pointer; }
+.choose details[open] summary { margin-bottom: .5rem; }
+.rows li { flex-wrap: wrap; }
+.rowname { flex: 0 0 100%; display: flex; gap: .5rem; align-items: baseline; font-size: .875rem; }
+.under-form { margin: 1.25rem 0 0; }

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="824" height="824" viewBox="0 0 824 824">
+  <defs>
+    <linearGradient id="linear-gradient-1" x1="412" y1="0" x2="412" y2="824" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b1d26"/>
+      <stop offset="1" stop-color="#06070a"/>
+    </linearGradient>
+    <clipPath id="clip-path-1">
+      <path d="M540.59 0 C622.19 0 663 0 706.92 13.89 C754.88 31.34 792.66 69.12 810.11 117.08 C824 161 824 201.81 824 283.41 L824 540.59 C824 622.19 824 663 810.11 706.92 C792.66 754.88 754.88 792.66 706.92 810.11 C663 824 622.19 824 540.59 824 L283.41 824 C201.81 824 161 824 117.08 810.11 C69.12 792.66 31.34 754.88 13.89 706.92 C0 663 0 622.19 0 540.59 L0 283.41 C0 201.81 0 161 13.89 117.08 C31.34 69.12 69.12 31.34 117.08 13.89 C161 0 201.81 0 283.41 0 Z"/>
+    </clipPath>
+    <radialGradient id="radial-gradient-1" cx="412" cy="550.8" r="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0.3" stop-color="#ffd45c" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ffd45c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-2" x1="412" y1="0" x2="412" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e6e9f2"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="412" y1="0" x2="412" y2="824" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4a4f63"/>
+      <stop offset="1" stop-color="#ffd45c" stop-opacity="0.7"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient-2" cx="382" cy="500.8" r="265.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd45c"/>
+      <stop offset="0.55" stop-color="#ffd45c"/>
+      <stop offset="1" stop-color="#ff8a1f"/>
+    </radialGradient>
+  </defs>
+  <title>Untitled-1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M540.59 0 C622.19 0 663 0 706.92 13.89 C754.88 31.34 792.66 69.12 810.11 117.08 C824 161 824 201.81 824 283.41 L824 540.59 C824 622.19 824 663 810.11 706.92 C792.66 754.88 754.88 792.66 706.92 810.11 C663 824 622.19 824 540.59 824 L283.41 824 C201.81 824 161 824 117.08 810.11 C69.12 792.66 31.34 754.88 13.89 706.92 C0 663 0 622.19 0 540.59 L0 283.41 C0 201.81 0 161 13.89 117.08 C31.34 69.12 69.12 31.34 117.08 13.89 C161 0 201.81 0 283.41 0 Z" fill="url(#linear-gradient-1)"/>
+    <g clip-path="url(#clip-path-1)">
+      <circle cx="412" cy="550.8" r="480" fill="url(#radial-gradient-1)"/>
+      <path d="M69.8 491.8 L69.8 421 C69.8 319.987 151.687 238.1 252.7 238.1 L282.2 238.1 C324.56 238.1 358.9 203.76 358.9 161.4 L358.9 -51 L465.1 -51 L465.1 161.4 C465.1 203.76 499.44 238.1 541.8 238.1 L571.3 238.1 C672.313 238.1 754.2 319.987 754.2 421 L754.2 491.8 L648 491.8 L648 421 C648 378.64 613.66 344.3 571.3 344.3 L541.8 344.3 C493.061 344.301 446.338 324.848 412 290.26 C377.662 324.848 330.939 344.301 282.2 344.3 L252.7 344.3 C210.34 344.3 176 378.64 176 421 L176 491.8 Z" fill="url(#linear-gradient-2)"/>
+    </g>
+    <path d="M540.59 0 C622.19 0 663 0 706.92 13.89 C754.88 31.34 792.66 69.12 810.11 117.08 C824 161 824 201.81 824 283.41 L824 540.59 C824 622.19 824 663 810.11 706.92 C792.66 754.88 754.88 792.66 706.92 810.11 C663 824 622.19 824 540.59 824 L283.41 824 C201.81 824 161 824 117.08 810.11 C69.12 792.66 31.34 754.88 13.89 706.92 C0 663 0 622.19 0 540.59 L0 283.41 C0 201.81 0 161 13.89 117.08 C31.34 69.12 69.12 31.34 117.08 13.89 C161 0 201.81 0 283.41 0 Z" fill="none" stroke="url(#linear-gradient-3)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="412" cy="550.8" r="177" fill="url(#radial-gradient-2)"/>
+    <path d="M340.35 465.25 L401.05 465.25 C405.468 465.25 409.05 468.832 409.05 473.25 L409.05 581.15 C409.05 585.568 405.468 589.15 401.05 589.15 L340.35 589.15 C335.932 589.15 332.35 585.568 332.35 581.15 L332.35 473.25 C332.35 468.832 335.932 465.25 340.35 465.25 Z" fill="#05070c"/>
+    <path d="M481.95 465.25 L542.65 465.25 C547.068 465.25 550.65 468.832 550.65 473.25 L550.65 581.15 C550.65 585.568 547.068 589.15 542.65 589.15 L481.95 589.15 C477.532 589.15 473.95 585.568 473.95 581.15 L473.95 473.25 C473.95 468.832 477.532 465.25 481.95 465.25 Z" fill="#05070c"/>
+  </g>
+</svg>

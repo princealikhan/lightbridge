@@ -1,0 +1,11 @@
+web/node_modules/
+.icon-work/
+config.json
+config.json.new
+/sounds/
+/built-in-sounds/
+.DS_Store
+.impeccable/
+desktop/target/
+desktop/gen/
+daemon/target/

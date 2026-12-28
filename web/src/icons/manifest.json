@@ -1,0 +1,178 @@
+{
+  "name": "lightbridge-icons",
+  "style": "outline",
+  "framework": "react",
+  "grid": 24,
+  "icons": [
+    {
+      "name": "folder",
+      "label": "Projects",
+      "group": "sections",
+      "tags": [
+        "repo",
+        "directory"
+      ],
+      "component": "FolderIcon"
+    },
+    {
+      "name": "clock",
+      "label": "Timing",
+      "group": "sections",
+      "tags": [
+        "time",
+        "duration"
+      ],
+      "component": "ClockIcon"
+    },
+    {
+      "name": "bag",
+      "label": "Buy the parts",
+      "group": "setup",
+      "tags": [
+        "shop",
+        "purchase"
+      ],
+      "component": "BagIcon"
+    },
+    {
+      "name": "wifi",
+      "label": "Put the bulb on your Wi-Fi",
+      "group": "setup",
+      "tags": [
+        "network",
+        "wireless"
+      ],
+      "component": "WifiIcon"
+    },
+    {
+      "name": "search",
+      "label": "Find the bulb",
+      "group": "setup",
+      "tags": [
+        "find",
+        "look",
+        "discover"
+      ],
+      "component": "SearchIcon"
+    },
+    {
+      "name": "plug",
+      "label": "Connect Claude Code",
+      "group": "setup",
+      "tags": [
+        "connect",
+        "hook",
+        "link"
+      ],
+      "component": "PlugIcon"
+    },
+    {
+      "name": "power",
+      "label": "Start with your Mac",
+      "group": "setup",
+      "tags": [
+        "login",
+        "autostart",
+        "on"
+      ],
+      "component": "PowerIcon"
+    },
+    {
+      "name": "breathe",
+      "label": "Thinking",
+      "group": "signals",
+      "tags": [
+        "working",
+        "wave",
+        "pulse"
+      ],
+      "component": "BreatheIcon"
+    },
+    {
+      "name": "alert",
+      "label": "Permission alert",
+      "group": "signals",
+      "tags": [
+        "warning",
+        "waiting",
+        "attention"
+      ],
+      "component": "AlertIcon"
+    },
+    {
+      "name": "check-circle",
+      "label": "Finished",
+      "group": "signals",
+      "tags": [
+        "done",
+        "success",
+        "complete"
+      ],
+      "component": "CheckCircleIcon"
+    },
+    {
+      "name": "plus",
+      "label": "Add",
+      "group": "actions",
+      "tags": [
+        "new",
+        "create"
+      ],
+      "component": "PlusIcon"
+    },
+    {
+      "name": "trash",
+      "label": "Remove",
+      "group": "actions",
+      "tags": [
+        "delete",
+        "bin"
+      ],
+      "component": "TrashIcon"
+    },
+    {
+      "name": "sun",
+      "label": "Light theme",
+      "group": "actions",
+      "tags": [
+        "day",
+        "bright",
+        "theme"
+      ],
+      "component": "SunIcon"
+    },
+    {
+      "name": "moon",
+      "label": "Dark theme",
+      "group": "actions",
+      "tags": [
+        "night",
+        "dark",
+        "theme"
+      ],
+      "component": "MoonIcon"
+    },
+    {
+      "name": "settings",
+      "label": "Settings",
+      "group": "actions",
+      "tags": [
+        "sliders",
+        "options",
+        "preferences"
+      ],
+      "component": "SettingsIcon"
+    },
+    {
+      "name": "screen",
+      "label": "Dashboard",
+      "group": "actions",
+      "tags": [
+        "monitor",
+        "display",
+        "dashboard"
+      ],
+      "component": "ScreenIcon"
+    }
+  ]
+}
